@@ -58,29 +58,11 @@ public class KuchenOperation {
             return false;
         }
 
-        kuchen.setFachnummer(fachnummer);
+        ((VerwaltbarerKuchenBasis) kuchen).setFachnummer(fachnummer);
         kuchen.setEinfuegedatum(new Date());
         kuchenListe.add(kuchen);
         return true;
     }
-
-    //QUELLE : OpenAI Gpt-6,26.10.2026
-    public VerwaltbarerKuchen[] auflisten(Class<?> kuchensorte) {
-        if (kuchensorte == null) {
-            return auflisten();
-        }
-
-        List<VerwaltbarerKuchen> gefiltert = new ArrayList<>();
-
-        for (VerwaltbarerKuchen kuchen : kuchenListe) {
-            if (kuchensorte.isInstance(kuchen)) {
-                gefiltert.add(kuchen);
-            }
-        }
-
-        return gefiltert.toArray(new VerwaltbarerKuchen[0]);
-    }
-    // QUELLE ENDE
 
     public boolean aendern(VerwaltbarerKuchen kuchen, Date inspektionsDatum) {
         if (kuchen == null || inspektionsDatum == null) {

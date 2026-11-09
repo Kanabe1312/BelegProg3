@@ -56,4 +56,25 @@ class ObstkuchenImplOperationTest {
         assertFalse(resultat);
     }
 
+    @Test
+    void einfugenReturnsFalseWhenHerstellerIsNotRegistered() {
+        // Arrange
+        KuchenOperation operation = new KuchenOperation(5);
+
+        Hersteller hersteller = mock(Hersteller.class);
+        when(hersteller.getName()).thenReturn("Alice");
+
+        VerwaltbarerKuchen kuchen = mock(VerwaltbarerKuchen.class);
+        when(kuchen.getHersteller()).thenReturn(hersteller);
+
+        // Act
+        boolean result = operation.einfugen(kuchen);
+
+        // Assert
+        assertFalse(result);
+
+        verify(kuchen, times(2)).getHersteller();
+        verify(hersteller).getName();
+    }
+
 }

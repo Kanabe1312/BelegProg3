@@ -10,7 +10,7 @@ import java.time.Duration;
 import java.util.Collection;
 import java.util.Date;
 
-public class KremkuchenImpl implements Kremkuchen, VerwaltbarerKuchen {
+public class KremkuchenImpl extends VerwaltbarerKuchenBasis implements Kremkuchen {
 
     private final Hersteller hersteller;
     private final Collection<Allergen> allergene;
@@ -85,10 +85,7 @@ public class KremkuchenImpl implements Kremkuchen, VerwaltbarerKuchen {
         this.inspektionsdatum = datum;
     }
 
-    @Override
-    public void setFachnummer(int fachnummer) {
-        this.fachnummer = fachnummer;
-    }
+
 
     @Override
     public void setEinfuegedatum(Date datum) {

@@ -9,7 +9,7 @@ import java.util.Date;
 import java.time.Duration;
 import java.util.Collection;
 
-public class ObstkuchenImpl implements Obstkuchen , VerwaltbarerKuchen{
+public class ObstkuchenImpl extends VerwaltbarerKuchenBasis implements Obstkuchen {
 
     private final Hersteller hersteller;
     private final Collection<Allergen> allergene;
@@ -20,7 +20,7 @@ public class ObstkuchenImpl implements Obstkuchen , VerwaltbarerKuchen{
     private  Date einfuegedatum;
 
     private Date inspektionsdatum;
-    private int fachnummer;
+
 
     public ObstkuchenImpl(Hersteller hersteller, Collection<Allergen> allergene, int naehrwert,
                           Duration haltbarkeit, BigDecimal preis, String obstsorte, Date einfuegedatum) {
@@ -70,10 +70,7 @@ public class ObstkuchenImpl implements Obstkuchen , VerwaltbarerKuchen{
         return inspektionsdatum;
     }
 
-    @Override
-    public int getFachnummer() {
-        return fachnummer;
-    }
+
 
     @Override
     public String getObstsorte() {
@@ -86,10 +83,6 @@ public class ObstkuchenImpl implements Obstkuchen , VerwaltbarerKuchen{
         this.inspektionsdatum = inspektionsdatum;
     }
 
-    @Override
-    public void setFachnummer(int fachnummer) {
-        this.fachnummer = fachnummer;
-    }
 
     public Date getEinfuegedatum() {
         return einfuegedatum;
