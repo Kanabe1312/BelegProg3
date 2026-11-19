@@ -21,7 +21,6 @@ public class KremkuchenImpl extends VerwaltbarerKuchenBasis implements Kremkuche
 
     private Date einfuegedatum;
     private Date inspektionsdatum;
-    private int fachnummer;
 
     public KremkuchenImpl(Hersteller hersteller, Collection<Allergen> allergene, int naehrwert,
             Duration haltbarkeit, BigDecimal preis, String kremsorte, Date einfuegedatum) {
@@ -68,11 +67,6 @@ public class KremkuchenImpl extends VerwaltbarerKuchenBasis implements Kremkuche
     @Override
     public Date getInspektionsdatum() {
         return inspektionsdatum;
-    }
-
-    @Override
-    public int getFachnummer() {
-        return fachnummer;
     }
 
     @Override

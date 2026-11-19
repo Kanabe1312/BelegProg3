@@ -1,0 +1,146 @@
+CLI – Kuchenverwaltung
+
+1. Zweck
+
+Dieses Projekt implementiert eine konsolenbasierte Benutzeroberfläche (CLI) zur Verwaltung von Obstkuchen.
+
+Die Kommunikation zwischen der Benutzeroberfläche und der Geschäftslogik erfolgt über ein Event-System.
+
+Die CLI unterstützt folgende CRUD-Operationen:
+
+- Create: Obstkuchen einfügen
+- Read: Obstkuchen anzeigen
+- Update: Inspektionsdatum ändern
+- Delete: Obstkuchen löschen
+
+
+2. Start der Anwendung
+
+Die Anwendung wird über die Klasse Main gestartet.
+
+Beim Start kann die Kapazität als Programmargument angegeben werden.
+
+Beispiel:
+10
+
+In diesem Fall beträgt die maximale Kapazität 10 Kuchen.
+
+Wird kein Argument angegeben, wird standardmäßig eine Kapazität von 10 verwendet.
+
+Als Standard-Hersteller wird „Alice“ registriert.
+
+
+3. Befehlssatz
+
+:c – Wechsel in den Einfügemodus
+:r – Wechsel in den Anzeigemodus
+:u – Wechsel in den Änderungsmodus
+:d – Wechsel in den Löschmodus
+:x – Beendet die Anwendung
+
+
+4. Einfügemodus – :c
+
+Mit dem Befehl :c kann ein neuer Obstkuchen eingefügt werden.
+
+Die Anwendung fragt nacheinander folgende Informationen ab:
+
+- Preis
+- Nährwert
+- Haltbarkeit in Stunden
+- Obstsorte
+
+Beispiel:
+
+> :c
+Preis: 4,50
+Naehrwert: 386
+Haltbarkeit in Stunden: 36
+Obstsorte: Apfel
+
+Kuchen erfolgreich eingefuegt.
+
+Der Hersteller wird automatisch auf „Alice“ gesetzt. Die Allergene werden standardmäßig als leere Liste gespeichert.
+
+Die Fachnummer und das Einfügedatum werden von der Geschäftslogik vergeben.
+
+
+5. Anzeigemodus – :r
+
+Mit :r werden alle vorhandenen Obstkuchen angezeigt.
+
+Beispiel:
+
+> :r
+Fachnummer: 1 | Obstsorte: Apfel | Preis: 4.50 | Inspektionsdatum: null
+
+Wenn keine Kuchen vorhanden sind:
+
+> :r
+Keine Kuchen vorhanden.
+
+
+6. Änderungsmodus – :u
+
+Mit :u kann das Inspektionsdatum eines Kuchens geändert werden.
+
+Dazu müssen die Fachnummer und das neue Datum eingegeben werden.
+
+Das Datumsformat ist TT.MM.JJJJ.
+
+Beispiel:
+
+> :u
+Fachnummer: 1
+Inspektionsdatum (TT.MM.JJJJ): 10.11.2026
+
+Inspektionsdatum erfolgreich geaendert.
+
+
+7. Löschmodus – :d
+
+Mit :d kann ein Kuchen anhand seiner Fachnummer gelöscht werden.
+
+Beispiel:
+
+> :d
+Fachnummer: 1
+
+Kuchen erfolgreich geloescht.
+
+Wenn kein Kuchen mit der angegebenen Fachnummer existiert, wird eine entsprechende Fehlermeldung ausgegeben.
+
+
+8. Beenden – :x
+
+Mit :x wird die Anwendung beendet.
+
+Beispiel:
+
+> :x
+Programm beendet.
+
+
+9. Fehlerbehandlung
+
+Ungültige Eingaben, beispielsweise nicht numerische Werte oder ein ungültiges Datum, werden abgefangen.
+
+Die Anwendung gibt eine Fehlermeldung aus und bleibt weiterhin bedienbar.
+
+Unbekannte Befehle werden ebenfalls zurückgewiesen.
+
+
+10. Technische Struktur
+
+Die Anwendung besteht aus einer getrennten Benutzeroberfläche und Geschäftslogik.
+
+Die Kommunikation erfolgt über folgende Komponenten:
+
+- CLI: Liest Benutzereingaben und sendet Events.
+- CLIEventManager: Verteilt die Events an registrierte Listener.
+- CLIEventHandler: Verarbeitet die empfangenen Events.
+- CLICommandService: Führt Änderungen an den Kuchen aus.
+- CLIQueryService: Stellt Informationen über die Kuchen bereit.
+- KuchenOperation: Verwaltet die Geschäftslogik.
+
+Die Event-Kommunikation ermöglicht eine Trennung zwischen der Benutzeroberfläche und der Geschäftslogik.
