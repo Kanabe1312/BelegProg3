@@ -4,6 +4,7 @@ import kuchen.Allergen;
 import verwaltung.Hersteller;
 
 import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class KuchenOperation {
 
@@ -11,60 +12,103 @@ public class KuchenOperation {
     private final int kapazitaet;
     private final List<Hersteller> herstellerList = new ArrayList<>();
 
+    //SIMULATION2
+    private final List<GLObserver> observers = new CopyOnWriteArrayList<>();
+
+
+
+    public void addObserver(GLObserver observer) {
+        if (observer != null) {
+            observers.add(observer);
+        }
+    }
+
+    public void removeObserver(GLObserver observer) {
+        observers.remove(observer);
+    }
+
+    private void notifyKuchenEingefuegt(VerwaltbarerKuchen kuchen) {
+        for (GLObserver observer : observers) {
+            observer.onKuchenEingefuegt(kuchen);
+        }
+    }
+
+    private void notifyKuchenGeloescht(VerwaltbarerKuchen kuchen) {
+        for (GLObserver observer : observers) {
+            observer.onKuchenGeloescht(kuchen);
+        }
+    }
+    //SIMULATION2 ENDE
+
 
 
     public boolean einfugen(VerwaltbarerKuchen kuchen) {
-        if (kuchen == null) {
-            return false;
-        }
-        if (kuchenListe.contains(kuchen)) {
-            return false;
-        }
-        if (kuchenListe.size() >= kapazitaet) {
-            return false;
-        }
-        if (kuchen.getHersteller() == null|| kuchen.getHersteller().getName() == null) {
-            return false;
-        }
-        boolean herstellerVorhanden = false;
 
-        for (Hersteller hersteller : herstellerList) {
-            if (hersteller.getName() != null && hersteller.getName().equals(kuchen.getHersteller().getName())) {
-                herstellerVorhanden = true;
-                break;
+        synchronized (this) {
+            if (kuchen == null) {
+                return false;
             }
-        }
-        if (!herstellerVorhanden) {
-            return false;
-        }
 
-        int fachnummer = 1;
-        while (fachnummer <= kapazitaet) {
-            boolean belegt = false;
+            if (kuchenListe.contains(kuchen)) {
+                return false;
+            }
 
-            for (VerwaltbarerKuchen vorhandenerKuchen : kuchenListe) {
-                if (vorhandenerKuchen.getFachnummer() == fachnummer) {
-                    belegt = true;
+            if (kuchenListe.size() >= kapazitaet) {
+                return false;
+            }
+
+            if (kuchen.getHersteller() == null ||
+                    kuchen.getHersteller().getName() == null) {
+                return false;
+            }
+
+            boolean herstellerVorhanden = false;
+
+            for (Hersteller hersteller : herstellerList) {
+                if (hersteller.getName() != null &&
+                        hersteller.getName().equals(kuchen.getHersteller().getName())) {
+                    herstellerVorhanden = true;
                     break;
                 }
             }
-            if (!belegt) {
-                break;
+
+            if (!herstellerVorhanden) {
+                return false;
             }
-            fachnummer++;
+
+            int fachnummer = 1;
+
+            while (fachnummer <= kapazitaet) {
+                boolean belegt = false;
+
+                for (VerwaltbarerKuchen vorhandenerKuchen : kuchenListe) {
+                    if (vorhandenerKuchen.getFachnummer() == fachnummer) {
+                        belegt = true;
+                        break;
+                    }
+                }
+
+                if (!belegt) {
+                    break;
+                }
+
+                fachnummer++;
+            }
+
+            if (fachnummer > kapazitaet) {
+                return false;
+            }
+
+            ((VerwaltbarerKuchenBasis) kuchen).setFachnummer(fachnummer);
+            kuchen.setEinfuegedatum(new Date());
+            kuchenListe.add(kuchen);
         }
 
-        if (fachnummer > kapazitaet) {
-            return false;
-        }
-
-        ((VerwaltbarerKuchenBasis) kuchen).setFachnummer(fachnummer);
-        kuchen.setEinfuegedatum(new Date());
-        kuchenListe.add(kuchen);
+        notifyKuchenEingefuegt(kuchen);
         return true;
     }
 
-    public boolean aendern(VerwaltbarerKuchen kuchen, Date inspektionsDatum) {
+    public synchronized boolean aendern(VerwaltbarerKuchen kuchen, Date inspektionsDatum) {
         if (kuchen == null || inspektionsDatum == null) {
             return false;
         }
@@ -76,14 +120,21 @@ public class KuchenOperation {
     }
 
     public boolean loeschen(VerwaltbarerKuchen kuchen) {
+
         if (kuchen == null) {
             return false;
         }
+        synchronized (this) {
+            if (!kuchenListe.remove(kuchen)) {
+                return false;
+            }
+        }
 
-        return kuchenListe.remove(kuchen);
+        notifyKuchenGeloescht(kuchen);
+        return true;
     }
 
-    public VerwaltbarerKuchen[] auflisten() {
+    public synchronized VerwaltbarerKuchen[] auflisten() {
         return kuchenListe.toArray(new VerwaltbarerKuchen[0]);
     }
 
@@ -98,7 +149,7 @@ public class KuchenOperation {
         this.kapazitaet = kapazitaet;
     }
 
-    public boolean herstellerEinfuegen(Hersteller hersteller) {
+    public synchronized boolean herstellerEinfuegen(Hersteller hersteller) {
         if (hersteller == null || hersteller.getName() == null) {
             return false;
         }
@@ -115,7 +166,7 @@ public class KuchenOperation {
 
     //QUELLE : OpenAI Gpt-6,26.10.2026
 
-    public Map<Hersteller, Integer> herstellerAuflisten() {
+    public synchronized Map<Hersteller, Integer> herstellerAuflisten() {
         Map<Hersteller, Integer> ergebnis = new LinkedHashMap<>();
 
         for (Hersteller hersteller : herstellerList) {
@@ -137,7 +188,7 @@ public class KuchenOperation {
     }
     // QUELLE ENDE
 
-    public Set<Allergen> allergeneVorhanden() {
+    public synchronized Set<Allergen> allergeneVorhanden() {
         Set<Allergen> vorhanden = new HashSet<>();
 
         for (VerwaltbarerKuchen kuchen : kuchenListe) {
@@ -151,7 +202,7 @@ public class KuchenOperation {
         return vorhanden;
     }
 
-    public Set<Allergen> allergeneAbwesend() {
+    public synchronized Set<Allergen> allergeneAbwesend() {
         Set<Allergen> abwesend = new HashSet<>();
 
         for (Allergen allergen : Allergen.values()) {
@@ -164,7 +215,7 @@ public class KuchenOperation {
     }
 
     //QUELLE : OpenAI Gpt-6,26.10.2026
-    public boolean herstellerLoeschen(Hersteller hersteller) {
+    public synchronized boolean herstellerLoeschen(Hersteller hersteller) {
         if (hersteller == null || hersteller.getName() == null) {
             return false;
         }
