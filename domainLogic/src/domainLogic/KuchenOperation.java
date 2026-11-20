@@ -116,6 +116,9 @@ public class KuchenOperation {
             return false;
         }
         kuchen.setInspektionsdatum(inspektionsDatum);
+
+        notifyAll();
+
         return true;
     }
 
@@ -133,6 +136,107 @@ public class KuchenOperation {
         notifyKuchenGeloescht(kuchen);
         return true;
     }
+
+    //SIMULATION3
+    public boolean einfuegenWartend(VerwaltbarerKuchen kuchen) throws InterruptedException {
+
+        synchronized (this) {
+            while (kuchenListe.size() >= kapazitaet) {
+                wait();
+            }
+
+            if (kuchen == null || kuchenListe.contains(kuchen)) {
+                return false;
+            }
+
+            if (kuchen.getHersteller() == null || kuchen.getHersteller().getName() == null) {
+                return false;
+            }
+            boolean herstellerVorhanden = false;
+
+            for (Hersteller hersteller : herstellerList) {
+                if (hersteller.getName() != null && hersteller.getName().equals(kuchen.getHersteller().getName())) {
+                    herstellerVorhanden = true;
+                    break;
+                }
+            }
+            if (!herstellerVorhanden) {
+                return false;
+            }
+
+            int fachnummer = 1;
+
+            while (fachnummer <= kapazitaet) {
+                boolean belegt = false;
+
+                for (VerwaltbarerKuchen vorhandenerKuchen : kuchenListe) {
+                    if (vorhandenerKuchen.getFachnummer() == fachnummer) {
+                        belegt = true;
+                        break;
+                    }
+                }
+
+                if (!belegt) {
+                    break;
+                }
+                fachnummer++;
+            }
+
+            if (fachnummer > kapazitaet) {
+                return false;
+            }
+
+            ((VerwaltbarerKuchenBasis) kuchen).setFachnummer(fachnummer);
+            kuchen.setEinfuegedatum(new Date());
+            kuchenListe.add(kuchen);
+            notifyAll();
+        }
+
+        notifyKuchenEingefuegt(kuchen);
+        return true;
+    }
+
+    //QUELLE : OpenAI Gpt-6,20.11.2026
+    public VerwaltbarerKuchen loeschenAeltestenWartend() throws InterruptedException {
+
+        VerwaltbarerKuchen geloeschterKuchen;
+
+        synchronized (this) {
+
+
+            while (kuchenListe.stream()
+                    .noneMatch(k -> k.getInspektionsdatum() != null)) {
+                wait();
+            }
+
+            geloeschterKuchen = null;
+
+            for (VerwaltbarerKuchen kuchen : kuchenListe) {
+
+                Date aktuellesDatum = kuchen.getInspektionsdatum();
+
+                if (aktuellesDatum != null &&
+                        (geloeschterKuchen == null ||
+                                aktuellesDatum.before(geloeschterKuchen.getInspektionsdatum()))) {
+
+                    geloeschterKuchen = kuchen;
+                }
+            }
+
+            kuchenListe.remove(geloeschterKuchen);
+
+            notifyAll();
+        }
+
+        notifyKuchenGeloescht(geloeschterKuchen);
+
+        return geloeschterKuchen;
+    }
+    //QUELLE ENDE
+
+
+
+
 
     public synchronized VerwaltbarerKuchen[] auflisten() {
         return kuchenListe.toArray(new VerwaltbarerKuchen[0]);

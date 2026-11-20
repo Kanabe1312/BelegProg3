@@ -17,9 +17,7 @@ public class Producer extends Thread {
     private final Hersteller hersteller;
     private final Random random = new Random();
 
-    private final String[] obstsorten = {
-            "Apfel", "Birne", "Kirsche", "Erdbeere", "Pflaume"
-    };
+    private final String[] obstsorten = {"Apfel", "Birne", "Kirsche", "Erdbeere", "Pflaume"};
 
     public Producer(KuchenOperation kuchenOperation, Hersteller hersteller) {
         this.kuchenOperation = kuchenOperation;
