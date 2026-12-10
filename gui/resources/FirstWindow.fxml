@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="gui.controller.MainController"
+            prefWidth="1200"
+            prefHeight="750">
+
+    <top>
+        <VBox spacing="8" style="-fx-padding: 20;">
+            <Label text="Kuchenverwaltung"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+            <Label text="Verwaltung von Obstkuchen und Herstellern"
+                   style="-fx-font-size: 14px;"/>
+
+            <Separator/>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.72">
+
+            <items>
+
+                <!-- Obstkuchen -->
+                <VBox spacing="10" style="-fx-padding: 15;">
+
+                    <Label text="Obstkuchen"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                    <TableView fx:id="kuchenTable"
+                               VBox.vgrow="ALWAYS">
+
+                        <columns>
+
+                            <TableColumn fx:id="fachnummerColumn"
+                                         text="Fachnummer"
+                                         prefWidth="90"/>
+
+                            <TableColumn fx:id="obstsorteColumn"
+                                         text="Obstsorte"
+                                         prefWidth="120"
+                                         sortable="false"/>
+
+                            <TableColumn fx:id="kuchenHerstellerColumn"
+                                         text="Hersteller"
+                                         prefWidth="140"/>
+
+                            <TableColumn fx:id="preisColumn"
+                                         text="Preis"
+                                         prefWidth="80"
+                                         sortable="false"/>
+
+                            <TableColumn fx:id="inspektionsdatumColumn"
+                                         text="Inspektionsdatum"
+                                         prefWidth="160"/>
+
+                            <TableColumn fx:id="haltbarkeitColumn"
+                                         text="Verbleibende Haltbarkeit"
+                                         prefWidth="170"/>
+
+                        </columns>
+
+                    </TableView>
+
+                    <HBox spacing="10">
+
+                        <Button text="Einfügen"
+                                onAction="#handleAddKuchen"/>
+
+                        <Button text="Inspektion aktualisieren"
+                                onAction="#handleUpdateKuchen"/>
+
+                        <Button text="Löschen"
+                                onAction="#handleRemoveKuchen"/>
+
+                    </HBox>
+
+                </VBox>
+
+                <!-- Hersteller -->
+                <VBox spacing="10" style="-fx-padding: 15;">
+
+                    <Label text="Hersteller"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+                    <TableView fx:id="herstellerTable"
+                               VBox.vgrow="ALWAYS">
+
+                        <columns>
+                            <TableColumn fx:id="herstellerNameColumn"
+                                         text="Hersteller"
+                                         prefWidth="180"/>
+                        </columns>
+
+                    </TableView>
+
+                    <HBox spacing="10">
+
+                        <Button text="Hinzufügen"
+                                onAction="#handleAddHersteller"/>
+
+                        <Button text="Entfernen"
+                                onAction="#handleRemoveHersteller"/>
+
+                    </HBox>
+
+                </VBox>
+
+            </items>
+
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT"
+              style="-fx-padding: 12;">
+
+            <Label text="Prototyp 4 – Kuchenverwaltung"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

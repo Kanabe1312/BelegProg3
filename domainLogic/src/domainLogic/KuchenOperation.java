@@ -348,6 +348,36 @@ public class KuchenOperation {
     // QUELLE ENDE
 
 
+    public synchronized boolean tauscheFachnummer(
+            VerwaltbarerKuchen erster,
+            VerwaltbarerKuchen zweiter) {
+
+        if (erster == null || zweiter == null) {
+            return false;
+        }
+
+        if (erster.equals(zweiter)) {
+            return false;
+        }
+
+        if (!kuchenListe.contains(erster)
+                || !kuchenListe.contains(zweiter)) {
+            return false;
+        }
+
+        int ersteFachnummer = erster.getFachnummer();
+        int zweiteFachnummer = zweiter.getFachnummer();
+
+        ((VerwaltbarerKuchenBasis) erster)
+                .setFachnummer(zweiteFachnummer);
+
+        ((VerwaltbarerKuchenBasis) zweiter)
+                .setFachnummer(ersteFachnummer);
+
+        return true;
+    }
+
+
 
 
 }

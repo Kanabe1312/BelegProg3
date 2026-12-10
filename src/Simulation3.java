@@ -30,7 +30,7 @@ public class Simulation3 {
             return;
         }
 
-        if (kapazitaet < 0 || anzahlThreads < 0 || intervall <= 0) {
+        if (kapazitaet <= 0 || anzahlThreads < 0 || intervall <= 0) {
             System.out.println("Ungültige Parameter.");
             return;
         }
