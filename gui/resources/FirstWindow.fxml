@@ -25,7 +25,6 @@
 
             <items>
 
-                <!-- Obstkuchen -->
                 <VBox spacing="10" style="-fx-padding: 15;">
 
                     <Label text="Obstkuchen"
@@ -81,7 +80,6 @@
 
                 </VBox>
 
-                <!-- Hersteller -->
                 <VBox spacing="10" style="-fx-padding: 15;">
 
                     <Label text="Hersteller"

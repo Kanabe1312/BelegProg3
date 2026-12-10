@@ -22,9 +22,7 @@ public class KuchenGuiService {
     }
 
     public List<Hersteller> getHersteller() {
-        return new ArrayList<>(
-                kuchenOperation.herstellerAuflisten().keySet()
-        );
+        return new ArrayList<>(kuchenOperation.herstellerAuflisten().keySet());
     }
 
     public void addHersteller(String name) {
@@ -32,9 +30,7 @@ public class KuchenGuiService {
             return;
         }
 
-        kuchenOperation.herstellerEinfuegen(
-                new HerstellerImpl(name.trim())
-        );
+        kuchenOperation.herstellerEinfuegen(new HerstellerImpl(name.trim()));
     }
 
     public void removeHersteller(Hersteller hersteller) {
@@ -44,33 +40,18 @@ public class KuchenGuiService {
     }
 
     public List<VerwaltbarerKuchen> getKuchen() {
-        return new ArrayList<>(
-                List.of(kuchenOperation.auflisten())
-        );
+        return new ArrayList<>(List.of(kuchenOperation.auflisten()));
     }
 
-    public boolean addObstkuchen(
-            Hersteller hersteller,
-            String obstsorte,
-            BigDecimal preis,
-            int naehrwert,
-            int haltbarkeitTage
-    ) {
+    public boolean addObstkuchen(Hersteller hersteller, String obstsorte, BigDecimal preis, int naehrwert, int haltbarkeitTage) {
         if (hersteller == null || obstsorte == null
                 || obstsorte.isBlank() || preis == null
                 || naehrwert < 0 || haltbarkeitTage <= 0) {
             return false;
         }
 
-        ObstkuchenImpl kuchen = new ObstkuchenImpl(
-                hersteller,
-                List.of(),
-                naehrwert,
-                Duration.ofDays(haltbarkeitTage),
-                preis,
-                obstsorte.trim(),
-                null
-        );
+        ObstkuchenImpl kuchen = new ObstkuchenImpl(hersteller, List.of(), naehrwert, Duration.ofDays(haltbarkeitTage),
+                preis, obstsorte.trim(), null);
 
         return kuchenOperation.einfugen(kuchen);
     }
@@ -84,10 +65,7 @@ public class KuchenGuiService {
     }
 
 
-    public boolean tauscheFachnummer(
-            VerwaltbarerKuchen erster,
-            VerwaltbarerKuchen zweiter) {
-
+    public boolean tauscheFachnummer(VerwaltbarerKuchen erster, VerwaltbarerKuchen zweiter) {
         return kuchenOperation.tauscheFachnummer(erster, zweiter);
     }
 

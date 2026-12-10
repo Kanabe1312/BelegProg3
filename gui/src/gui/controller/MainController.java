@@ -55,85 +55,42 @@ public class MainController {
     @FXML
     public void initialize() {
 
-        // Hersteller
-        herstellerNameColumn.setCellValueFactory(
-                data -> new ReadOnlyStringWrapper(
-                        data.getValue().getName()
-                )
-        );
+        herstellerNameColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getName()));
 
-        // Fachnummer
-        fachnummerColumn.setCellValueFactory(
-                data -> new ReadOnlyObjectWrapper<>(
-                        data.getValue().getFachnummer()
-                )
-        );
+        fachnummerColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue().getFachnummer()));
 
-        // Obstsorte
-        obstsorteColumn.setCellValueFactory(
-                data -> new ReadOnlyStringWrapper(
-                        ((Obstkuchen) data.getValue()).getObstsorte()
-                )
-        );
+        obstsorteColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(((Obstkuchen) data.getValue()).getObstsorte()));
 
-        // Hersteller des Kuchens
-        kuchenHerstellerColumn.setCellValueFactory(
-                data -> new ReadOnlyStringWrapper(
-                        data.getValue().getHersteller().getName()
-                )
-        );
+        kuchenHerstellerColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getHersteller().getName()));
 
-        // Preis
-        preisColumn.setCellValueFactory(
-                data -> new ReadOnlyStringWrapper(
-                        data.getValue().getPreis() + " €"
-                )
-        );
+        preisColumn.setCellValueFactory(data -> new ReadOnlyStringWrapper(data.getValue().getPreis() + " €"));
 
-        // Inspektionsdatum
-        inspektionsdatumColumn.setCellValueFactory(
-                data -> new ReadOnlyObjectWrapper<>(
-                        data.getValue().getInspektionsdatum()
-                )
-        );
+        inspektionsdatumColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue().getInspektionsdatum()));
 
-        inspektionsdatumColumn.setComparator(
-                Comparator.nullsFirst(Date::compareTo)
-        );
+        inspektionsdatumColumn.setComparator(Comparator.nullsFirst(Date::compareTo));
 
         inspektionsdatumColumn.setCellFactory(column ->
                 new TableCell<>() {
                     @Override
-                    protected void updateItem(Date date, boolean empty) {
-                        super.updateItem(date, empty);
-
+                    protected void updateItem(Date date, boolean empty) {super.updateItem(date, empty);
                         if (empty) {
                             setText(null);
                         } else if (date == null) {
                             setText("Noch nicht inspiziert");
                         } else {
-                            setText(
-                                    new SimpleDateFormat("dd.MM.yyyy HH:mm")
-                                            .format(date)
-                            );
+                            setText(new SimpleDateFormat("dd.MM.yyyy HH:mm").format(date));
                         }
                     }
                 }
         );
 
-        // Verbleibende Haltbarkeit
-        haltbarkeitColumn.setCellValueFactory(
-                data -> new ReadOnlyObjectWrapper<>(
-                        data.getValue().getHaltbarkeit()
-                )
-        );
+        haltbarkeitColumn.setCellValueFactory(data -> new ReadOnlyObjectWrapper<>(data.getValue().getHaltbarkeit()));
 
         haltbarkeitColumn.setCellFactory(column ->
                 new TableCell<>() {
                     @Override
                     protected void updateItem(Duration duration, boolean empty) {
                         super.updateItem(duration, empty);
-
                         if (empty || duration == null) {
                             setText(null);
                         } else {
@@ -143,17 +100,11 @@ public class MainController {
                 }
         );
 
-        // Placeholder
-        kuchenTable.setPlaceholder(
-                new Label("Keine Kuchen vorhanden.")
-        );
+        kuchenTable.setPlaceholder(new Label("Keine Kuchen vorhanden."));
 
-        herstellerTable.setPlaceholder(
-                new Label("Keine Hersteller vorhanden.")
-        );
+        herstellerTable.setPlaceholder(new Label("Keine Hersteller vorhanden."));
 
         setupDragAndDrop();
-
         refreshTables();
     }
 
@@ -180,8 +131,7 @@ public class MainController {
     @FXML
     private void handleRemoveHersteller() {
 
-        Hersteller selected =
-                herstellerTable.getSelectionModel().getSelectedItem();
+        Hersteller selected = herstellerTable.getSelectionModel().getSelectedItem();
 
         if (selected == null) {
             showMessage("Bitte zuerst einen Hersteller auswählen.");
@@ -205,15 +155,9 @@ public class MainController {
         dialog.setTitle("Obstkuchen hinzufügen");
         dialog.setHeaderText("Daten des neuen Obstkuchens eingeben");
 
-        ButtonType saveButton = new ButtonType(
-                "Speichern",
-                ButtonBar.ButtonData.OK_DONE
-        );
+        ButtonType saveButton = new ButtonType("Speichern", ButtonBar.ButtonData.OK_DONE);
 
-        dialog.getDialogPane().getButtonTypes().addAll(
-                saveButton,
-                ButtonType.CANCEL
-        );
+        dialog.getDialogPane().getButtonTypes().addAll(saveButton, ButtonType.CANCEL);
 
         TextField obstsorteField = new TextField();
         TextField preisField = new TextField();
@@ -227,7 +171,7 @@ public class MainController {
             @Override
             protected void updateItem(Hersteller item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(empty || item == null ? null : item.getName());
+                setText(empty || item == null ? null :item.getName());
             }
         });
 
@@ -235,7 +179,7 @@ public class MainController {
             @Override
             protected void updateItem(Hersteller item, boolean empty) {
                 super.updateItem(item, empty);
-                setText(empty || item == null ? null : item.getName());
+                setText(empty || item == null ? null: item.getName());
             }
         });
 
@@ -258,17 +202,9 @@ public class MainController {
         }
 
         try {
-            BigDecimal preis = new BigDecimal(
-                    preisField.getText().replace(",", ".")
-            );
-
-            int naehrwert = Integer.parseInt(
-                    naehrwertField.getText()
-            );
-
-            int haltbarkeit = Integer.parseInt(
-                    haltbarkeitField.getText()
-            );
+            BigDecimal preis = new BigDecimal(preisField.getText().replace(",", "."));
+            int naehrwert = Integer.parseInt(naehrwertField.getText());
+            int haltbarkeit = Integer.parseInt(haltbarkeitField.getText());
 
             Hersteller hersteller = herstellerBox.getValue();
             String obstsorte = obstsorteField.getText();
@@ -290,25 +226,19 @@ public class MainController {
                             haltbarkeit
                     );
                 }
+
             };
 
             task.setOnSucceeded(event -> {
 
                 if (!task.getValue()) {
-                    showMessage(
-                            "Kuchen konnte nicht eingefügt werden. Bitte Eingaben und Kapazität prüfen."
-                    );
+                    showMessage("Kuchen konnte nicht eingefügt werden. Bitte Eingaben und Kapazität prüfen.");
                 }
-
                 refreshTables();
+
             });
 
-            task.setOnFailed(event -> {
-                showMessage(
-                        "Beim Einfügen ist ein Fehler aufgetreten: "
-                                + task.getException().getMessage()
-                );
-            });
+            task.setOnFailed(event -> {showMessage("Beim Einfügen ist ein Fehler aufgetreten: " + task.getException().getMessage());});
 
             Thread thread = new Thread(task, "Kuchen-Einfuegen");
             thread.setDaemon(true);
@@ -323,8 +253,7 @@ public class MainController {
     @FXML
     private void handleUpdateKuchen() {
 
-        VerwaltbarerKuchen selected =
-                kuchenTable.getSelectionModel().getSelectedItem();
+        VerwaltbarerKuchen selected = kuchenTable.getSelectionModel().getSelectedItem();
 
         if (selected == null) {
             showMessage("Bitte zuerst einen Kuchen auswählen.");
@@ -341,8 +270,7 @@ public class MainController {
     @FXML
     private void handleRemoveKuchen() {
 
-        VerwaltbarerKuchen selected =
-                kuchenTable.getSelectionModel().getSelectedItem();
+        VerwaltbarerKuchen selected = kuchenTable.getSelectionModel().getSelectedItem();
 
         if (selected == null) {
             showMessage("Bitte zuerst einen Kuchen auswählen.");
@@ -362,37 +290,25 @@ public class MainController {
     }
 
     private void setupDragAndDrop() {
-
         kuchenTable.setRowFactory(table -> {
-
             TableRow<VerwaltbarerKuchen> row = new TableRow<>();
 
             row.setOnDragDetected(event -> {
-
                 if (!row.isEmpty()) {
 
-                    Dragboard dragboard = row.startDragAndDrop(
-                            TransferMode.MOVE
-                    );
-
+                    Dragboard dragboard = row.startDragAndDrop(TransferMode.MOVE);
                     ClipboardContent content = new ClipboardContent();
 
-                    content.putString(
-                            String.valueOf(row.getItem().getFachnummer())
-                    );
+                    content.putString(String.valueOf(row.getItem().getFachnummer()));
 
                     dragboard.setContent(content);
-
                     event.consume();
                 }
             });
 
             row.setOnDragOver(event -> {
 
-                if (event.getGestureSource() != row
-                        && event.getDragboard().hasString()
-                        && !row.isEmpty()) {
-
+                if (event.getGestureSource() != row && event.getDragboard().hasString() && !row.isEmpty()) {
                     event.acceptTransferModes(TransferMode.MOVE);
                 }
 
@@ -400,31 +316,24 @@ public class MainController {
             });
 
             row.setOnDragDropped(event -> {
-
                 Dragboard dragboard = event.getDragboard();
 
                 boolean success = false;
 
+
+
                 if (dragboard.hasString() && !row.isEmpty()) {
 
-                    int fachnummer = Integer.parseInt(
-                            dragboard.getString()
-                    );
+                    int fachnummer = Integer.parseInt(dragboard.getString());
 
-                    VerwaltbarerKuchen erster = service.getKuchen()
-                            .stream()
-                            .filter(k -> k.getFachnummer() == fachnummer)
-                            .findFirst()
-                            .orElse(null);
+                    VerwaltbarerKuchen erster = service.getKuchen().stream().filter(k -> k.getFachnummer() == fachnummer)
+                            .findFirst().orElse(null);
 
                     VerwaltbarerKuchen zweiter = row.getItem();
 
                     if (erster != null && zweiter != null) {
 
-                        success = service.tauscheFachnummer(
-                                erster,
-                                zweiter
-                        );
+                        success = service.tauscheFachnummer(erster, zweiter);
 
                         if (success) {
                             refreshTables();
