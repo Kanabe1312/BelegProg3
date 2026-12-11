@@ -10,7 +10,9 @@ import java.time.Duration;
 import java.util.Collection;
 import java.util.Date;
 
-public class KremkuchenImpl extends VerwaltbarerKuchenBasis implements Kremkuchen {
+public class KremkuchenImpl extends VerwaltbarerKuchenBasis implements Kremkuchen , java.io.Serializable {
+
+    private static final long serialVersionUID=1L;
 
     private final Hersteller hersteller;
     private final Collection<Allergen> allergene;

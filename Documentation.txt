@@ -124,9 +124,7 @@ Programm beendet.
 9. Fehlerbehandlung
 
 Ungültige Eingaben, beispielsweise nicht numerische Werte oder ein ungültiges Datum, werden abgefangen.
-
 Die Anwendung gibt eine Fehlermeldung aus und bleibt weiterhin bedienbar.
-
 Unbekannte Befehle werden ebenfalls zurückgewiesen.
 
 

@@ -9,7 +9,9 @@ import java.util.Date;
 import java.time.Duration;
 import java.util.Collection;
 
-public class ObstkuchenImpl extends VerwaltbarerKuchenBasis implements Obstkuchen {
+public class ObstkuchenImpl extends VerwaltbarerKuchenBasis implements Obstkuchen, java.io.Serializable {
+
+    private static final long serialVersionUID=1L;
 
     private final Hersteller hersteller;
     private final Collection<Allergen> allergene;

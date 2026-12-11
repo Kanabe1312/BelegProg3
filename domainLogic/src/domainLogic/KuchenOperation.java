@@ -1,12 +1,15 @@
 package domainLogic;
 
 import kuchen.Allergen;
+import streams.SerializableItem;
 import verwaltung.Hersteller;
 
 import java.util.*;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public class KuchenOperation {
+public class KuchenOperation extends SerializableItem implements java.io.Serializable {
+
+    private static  final long serialVersionUID=1L;
 
     private final List<VerwaltbarerKuchen> kuchenListe = new ArrayList<>();
     private final int kapazitaet;

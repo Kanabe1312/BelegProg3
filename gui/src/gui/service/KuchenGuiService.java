@@ -44,9 +44,8 @@ public class KuchenGuiService {
     }
 
     public boolean addObstkuchen(Hersteller hersteller, String obstsorte, BigDecimal preis, int naehrwert, int haltbarkeitTage) {
-        if (hersteller == null || obstsorte == null
-                || obstsorte.isBlank() || preis == null
-                || naehrwert < 0 || haltbarkeitTage <= 0) {
+        if (hersteller == null || obstsorte == null || obstsorte.isBlank() || preis == null
+                || preis.signum() <= 0 || naehrwert < 0 || haltbarkeitTage <= 0) {
             return false;
         }
 

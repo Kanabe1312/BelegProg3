@@ -142,7 +142,7 @@ public class MainController {
         refreshTables();
     }
 
-
+// QUELLE: OpenAI ChatGPT (GPT-6), 06.12.2026
     @FXML
     private void handleAddKuchen() {
 
@@ -248,7 +248,7 @@ public class MainController {
             showMessage("Bitte gültige Zahlen eingeben.");
         }
     }
-
+// QUELLE ENDE
 
     @FXML
     private void handleUpdateKuchen() {

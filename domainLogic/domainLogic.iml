@@ -7,6 +7,7 @@
       <sourceFolder url="file://$MODULE_DIR$/tst" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />
+    <orderEntry type="module" module-name="io" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="contract" />
     <orderEntry type="library" scope="TEST" name="Mockito5" level="project" />

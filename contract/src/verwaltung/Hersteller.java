@@ -1,5 +1,5 @@
 package verwaltung;
 
-public interface Hersteller {
+public interface Hersteller{
     String getName();
 }
